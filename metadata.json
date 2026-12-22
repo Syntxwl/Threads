@@ -1,0 +1,6 @@
+{
+  "name": "Threads Clone",
+  "description": "Independent social microblogging web platform with responsive 3-column layout, light and dark themes, and full RU/EN localization.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

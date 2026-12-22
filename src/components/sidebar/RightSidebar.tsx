@@ -1,0 +1,49 @@
+import React from 'react';
+import { useLocation } from 'react-router-dom';
+import { SearchPopover } from './SearchPopover';
+import { MiniInsightsCard } from './MiniInsightsCard';
+import { SuggestedUsersCard } from './SuggestedUsersCard';
+import { useTranslation } from '../../features/localization/useTranslation';
+
+export const RightSidebar: React.FC = () => {
+  const location = useLocation();
+  const { t, locale, setLocale } = useTranslation();
+  const isOwnProfile = location.pathname === '/profile';
+
+  return (
+    <aside
+      aria-label="Sidebar"
+      className="hidden xl:flex flex-col justify-between fixed top-0 right-0 bottom-0 z-20 w-[var(--sidebar-right-width)] overflow-y-auto no-scrollbar pt-[18px] pb-3 pr-5 pl-3 bg-[var(--background)]"
+    >
+      <div className="flex flex-col gap-5">
+        <SearchPopover />
+        {isOwnProfile && <MiniInsightsCard />}
+        <SuggestedUsersCard />
+      </div>
+
+      <footer className="mt-auto pt-8 pb-1 px-2 text-center text-[11.5px] text-[var(--muted)] leading-[1.65]">
+        <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5">
+          <span>© 2026</span>
+          <span>{t.sidebar.termsThreads}</span>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5">
+          <span>{t.sidebar.privacy}</span>
+        </div>
+        <div className="flex flex-wrap items-center justify-center gap-x-2.5 gap-y-0.5">
+          <span>{t.sidebar.cookiesPolicy}</span>
+          <span>·</span>
+          <button
+            type="button"
+            onClick={() => setLocale(locale === 'ru' ? 'en' : 'ru')}
+            className="text-[var(--muted)] hover:text-[var(--foreground)] transition-colors cursor-pointer"
+          >
+            {locale === 'ru' ? 'English' : 'Русский'}
+          </button>
+        </div>
+        <p className="mt-1.5 text-[10.5px] text-[var(--muted)]/75 leading-snug">
+          {t.brand.disclaimer}
+        </p>
+      </footer>
+    </aside>
+  );
+};
