@@ -2,8 +2,8 @@ import React, { useEffect, useMemo, useState } from 'react';
 import { useNavigate, useParams, useSearchParams } from 'react-router-dom';
 import {
   ChevronLeft,
+  CircleEllipsis,
   Instagram,
-  MoreHorizontal,
   Search,
   Settings,
   Share2,
@@ -225,18 +225,18 @@ export const ProfilePage: React.FC = () => {
     </header>
   );
 
-  // Desktop Header Right Controls (preserved intact)
+  // Desktop Header Right Controls matching Threads desktop reference (bare Search + CircleEllipsis)
   const headerRight = (
-    <div className="flex items-center gap-1.5">
+    <div className="flex items-center gap-1">
       {user && (
         <button
           type="button"
           onClick={() => navigate(`/search?q=${encodeURIComponent(`from:${user.username}`)}`)}
           aria-label={t.profile.searchInProfile}
           title={t.profile.searchInProfile}
-          className="w-8 h-8 rounded-full border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--surface-hover)] cursor-pointer"
+          className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer"
         >
-          <Search className="w-3.5 h-3.5" />
+          <Search className="w-[19px] h-[19px]" strokeWidth={1.85} />
         </button>
       )}
       <div className="relative">
@@ -244,9 +244,9 @@ export const ProfilePage: React.FC = () => {
           type="button"
           aria-label="Profile options"
           onClick={() => setMenuOpen((v) => !v)}
-          className="w-8 h-8 rounded-full border border-[var(--border)] bg-[var(--surface)] flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--surface-hover)] cursor-pointer"
+          className="w-9 h-9 rounded-full flex items-center justify-center text-[var(--foreground)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer"
         >
-          <MoreHorizontal className="w-4 h-4" />
+          <CircleEllipsis className="w-[20px] h-[20px]" strokeWidth={1.75} />
         </button>
         <Dropdown
           open={menuOpen}

@@ -150,10 +150,10 @@ export const LeftSidebar: React.FC = () => {
         title={item.label}
         className={({ isActive }) => {
           const active = item.isActive !== undefined ? item.isActive : isActive;
-          return `w-full h-[34px] px-[9px] rounded-[8px] flex items-center justify-center lg:justify-start gap-[12px] text-[14.5px] leading-[1.2] transition-colors relative ${
+          return `w-full h-[36px] px-[10px] rounded-[10px] flex items-center justify-center lg:justify-start gap-[12px] text-[14.5px] leading-[1.2] transition-colors relative ${
             active
-              ? 'bg-black/[0.07] dark:bg-[#2d2d2d] text-[var(--foreground)] font-medium'
-              : 'text-[var(--foreground)] font-normal hover:bg-black/[0.05] dark:hover:bg-[#222222]'
+              ? 'bg-black/[0.07] dark:bg-[#262626] text-[var(--foreground)] font-semibold'
+              : 'text-[var(--foreground)] font-normal hover:bg-black/[0.05] dark:hover:bg-[#1e1e1e]'
           }`;
         }}
       >
@@ -178,10 +178,10 @@ export const LeftSidebar: React.FC = () => {
   };
 
   const feedItemClasses = (isActive: boolean) =>
-    `w-full px-[9px] rounded-[8px] flex items-center justify-between gap-2 text-[14.5px] transition-colors cursor-pointer ${
+    `w-full px-[10px] rounded-[10px] flex items-center justify-between gap-2 text-[14.5px] transition-colors cursor-pointer ${
       isActive
-        ? 'bg-black/[0.07] dark:bg-[#2d2d2d] text-[var(--foreground)] font-medium'
-        : 'text-[var(--foreground)] font-normal hover:bg-black/[0.05] dark:hover:bg-[#222222]'
+        ? 'bg-black/[0.07] dark:bg-[#262626] text-[var(--foreground)] font-semibold'
+        : 'text-[var(--foreground)] font-normal hover:bg-black/[0.05] dark:hover:bg-[#1e1e1e]'
     }`;
 
   return (

@@ -1,6 +1,5 @@
 import React from 'react';
 import { Avatar } from '../ui/Avatar';
-import { Button } from '../buttons/Button';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../features/localization/useTranslation';
 
@@ -31,16 +30,16 @@ export const InlineComposer: React.FC = () => {
           {t.home.whatsNew}
         </span>
       </div>
-      <Button
-        variant="outline"
-        size="sm"
+      <button
+        type="button"
         onClick={(e) => {
           e.stopPropagation();
           openComposer();
         }}
+        className="h-[34px] px-4 rounded-[10px] border border-[var(--border-strong)] dark:border-white/[0.15] bg-transparent text-[14px] font-semibold text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-[0.98] transition-all cursor-pointer shrink-0"
       >
         {t.home.post}
-      </Button>
+      </button>
     </div>
   );
 };

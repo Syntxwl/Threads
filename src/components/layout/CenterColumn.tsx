@@ -30,7 +30,7 @@ export const CenterColumn: React.FC<CenterColumnProps> = ({
       <div
         className={`${
           hideMobileHeader ? 'hidden md:flex' : 'flex'
-        } sticky top-[48px] md:top-0 z-20 h-[48px] md:h-[58px] px-4 md:px-5 bg-[var(--background)]/92 backdrop-blur-md items-center justify-between gap-3`}
+        } sticky top-[48px] md:top-0 z-20 h-[48px] md:h-[58px] px-4 md:px-6 bg-[var(--background)]/92 backdrop-blur-md items-center justify-between gap-3`}
       >
         <div className="flex items-center gap-2 min-w-0">
           {showBack && (

@@ -1,12 +1,16 @@
 import React from 'react';
 import { useLocation } from 'react-router-dom';
+import { ChevronRight } from 'lucide-react';
 import { SearchPopover } from './SearchPopover';
 import { MiniInsightsCard } from './MiniInsightsCard';
 import { SuggestedUsersCard } from './SuggestedUsersCard';
+import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../features/localization/useTranslation';
 
 export const RightSidebar: React.FC = () => {
   const location = useLocation();
+  const draftsCount = useAppStore((s) => s.drafts.length);
+  const openComposer = useAppStore((s) => s.openComposer);
   const { t, locale, setLocale } = useTranslation();
   const isOwnProfile = location.pathname === '/profile';
 
@@ -17,7 +21,28 @@ export const RightSidebar: React.FC = () => {
     >
       <div className="flex flex-col gap-5">
         <SearchPopover />
-        {isOwnProfile && <MiniInsightsCard />}
+
+        {isOwnProfile && (
+          <>
+            <MiniInsightsCard />
+
+            {/* Drafts quick-access row matching original Threads desktop profile reference */}
+            <button
+              type="button"
+              onClick={() => openComposer({ openDrafts: true })}
+              className="w-full py-3.5 px-1 border-y border-[var(--border)]/75 flex items-center justify-between gap-2 text-left hover:opacity-85 transition-opacity cursor-pointer"
+            >
+              <span className="text-[15px] font-bold text-[var(--foreground)]">
+                {locale === 'ru' ? 'Черновики' : 'Drafts'}
+              </span>
+              <span className="inline-flex items-center gap-1.5 text-[14px] text-[var(--muted)] tabular-nums">
+                {draftsCount > 0 && <span>{draftsCount}</span>}
+                <ChevronRight className="w-4 h-4" strokeWidth={1.85} />
+              </span>
+            </button>
+          </>
+        )}
+
         <SuggestedUsersCard />
       </div>
 

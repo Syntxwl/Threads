@@ -526,6 +526,7 @@ interface AppStore {
   composerReplyToPostId: string | null;
   composerReplyRootPostId: string | null;
   composerInitialTopic: string;
+  composerOpenDrafts: boolean;
   isCreateFeedOpen: boolean;
   isFeedEditorOpen: boolean;
   isEditProfileOpen: boolean;
@@ -620,6 +621,7 @@ interface AppStore {
     replyToPostId?: string | null;
     replyRootPostId?: string | null;
     topic?: string;
+    openDrafts?: boolean;
   }) => void;
   closeComposer: () => void;
   setCreateFeedOpen: (open: boolean) => void;
@@ -677,6 +679,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   composerReplyToPostId: null,
   composerReplyRootPostId: null,
   composerInitialTopic: '',
+  composerOpenDrafts: false,
   isCreateFeedOpen: false,
   isFeedEditorOpen: false,
   isEditProfileOpen: false,
@@ -1687,6 +1690,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       composerReplyToPostId: options?.replyToPostId ?? null,
       composerReplyRootPostId: options?.replyRootPostId ?? null,
       composerInitialTopic: options?.topic ?? '',
+      composerOpenDrafts: Boolean(options?.openDrafts),
     }),
 
   closeComposer: () =>
@@ -1695,6 +1699,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       composerReplyToPostId: null,
       composerReplyRootPostId: null,
       composerInitialTopic: '',
+      composerOpenDrafts: false,
     }),
 
   setCreateFeedOpen: (isCreateFeedOpen) => set({ isCreateFeedOpen }),

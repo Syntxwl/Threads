@@ -3,7 +3,6 @@ import { Link } from 'react-router-dom';
 import { UserProfile } from '../../types';
 import { Avatar } from './Avatar';
 import { VerifiedBadge } from '../icons/VerifiedBadge';
-import { Button } from '../buttons/Button';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../features/localization/useTranslation';
 
@@ -28,7 +27,7 @@ export const UserCard: React.FC<UserCardProps> = ({
   return (
     <div
       className={`flex items-start gap-3 ${
-        compact ? 'py-2.5' : 'px-5 py-4 border-b border-[var(--border)] last:border-b-0'
+        compact ? 'py-0.5' : 'px-5 py-4 border-b border-[var(--border)] last:border-b-0'
       }`}
     >
       <Link to={isMe ? '/profile' : `/u/${user.username}`} className="shrink-0 mt-0.5">
@@ -40,41 +39,42 @@ export const UserCard: React.FC<UserCardProps> = ({
           <div className="min-w-0">
             <Link
               to={isMe ? '/profile' : `/u/${user.username}`}
-              className="flex items-center gap-1 text-[14px] font-semibold text-[var(--foreground)] hover:underline truncate"
+              className="flex items-center gap-1 text-[14px] font-bold text-[var(--foreground)] hover:underline truncate leading-[1.25]"
             >
               <span className="truncate">{user.username}</span>
-              {user.verified && <VerifiedBadge size={14} />}
+              {user.verified && <VerifiedBadge size={13} />}
             </Link>
-            <p className="text-[13px] text-[var(--muted)] truncate">{user.displayName}</p>
+            <p className="text-[13px] text-[var(--muted)] truncate leading-[1.3]">
+              {user.displayName}
+            </p>
           </div>
 
           {!isMe && (
-            <Button
-              size="sm"
-              variant="outline"
+            <button
+              type="button"
               onClick={() => {
                 if (!toggleFollow(user.id)) {
                   pushToast(t.backend.unavailableAction);
                 }
               }}
-              className={
+              className={`h-[32px] px-3.5 rounded-[10px] border text-[13.5px] font-semibold transition-colors active:scale-[0.98] cursor-pointer shrink-0 ${
                 user.isFollowing
-                  ? 'text-[var(--muted)] border-[var(--border)]'
-                  : 'text-[var(--foreground)] border-[var(--border-strong)]'
-              }
+                  ? 'border-[var(--border)] text-[var(--muted)] bg-transparent hover:bg-[var(--surface-hover)]'
+                  : 'border-[var(--border-strong)] text-[var(--foreground)] bg-transparent hover:bg-[var(--surface-hover)]'
+              }`}
             >
               {user.isFollowing ? t.sidebar.following : t.sidebar.follow}
-            </Button>
+            </button>
           )}
         </div>
 
         {showBio && user.bio && (
-          <p className="mt-1.5 text-[13px] text-[var(--foreground-secondary)] leading-[1.4] line-clamp-2">
+          <p className="mt-1.5 text-[13px] text-[var(--foreground)]/90 leading-[1.38] line-clamp-2 break-words">
             {user.bio}
           </p>
         )}
 
-        <p className="mt-1.5 text-[12px] text-[var(--muted)] tabular-nums">
+        <p className="mt-1.5 text-[12.5px] text-[var(--muted)] tabular-nums">
           {formatFollowers(user.followersCount)}
         </p>
       </div>

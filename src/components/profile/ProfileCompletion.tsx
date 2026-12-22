@@ -1,7 +1,7 @@
 import React from 'react';
-import { Camera, Check, FileText, Link2, UserRound } from 'lucide-react';
+import { useNavigate } from 'react-router-dom';
+import { Camera, Check, FileText, PenSquare, UserPlus } from 'lucide-react';
 import { UserProfile } from '../../types';
-import { getProfileCompletion } from '../../services/profileService';
 import { useAppStore } from '../../store/useAppStore';
 import { useTranslation } from '../../features/localization/useTranslation';
 
@@ -10,131 +10,149 @@ interface ProfileCompletionProps {
   userThreadsCount?: number;
 }
 
+interface CompletionStep {
+  id: string;
+  done: boolean;
+  icon: React.ComponentType<{ className?: string; strokeWidth?: number }>;
+  title: string;
+  description: string;
+  ctaLabel: string;
+  onAction: () => void;
+}
+
 /**
- * «Заполните профиль» indicator computed strictly from real profile fields:
- * Имя (displayName), Аватар (avatarImage), Биография (bio), Ссылка (valid http/https link).
- * Clicking any incomplete item opens EditProfileModal so the user can fill it immediately.
+ * Threads-faithful «Закончите заполнение профиля» 3-card block computed strictly
+ * from real Supabase profile & posts data (zero fabricated values).
  */
-export const ProfileCompletion: React.FC<ProfileCompletionProps> = ({ user }) => {
+export const ProfileCompletion: React.FC<ProfileCompletionProps> = ({
+  user,
+  userThreadsCount = 0,
+}) => {
+  const navigate = useNavigate();
   const setEditProfileOpen = useAppStore((s) => s.setEditProfileOpen);
+  const openComposer = useAppStore((s) => s.openComposer);
   const { locale } = useTranslation();
 
-  const status = getProfileCompletion(user);
-  if (status.isComplete) return null;
-
   const isRu = locale === 'ru';
-  const remaining = status.totalCount - status.completedCount;
-  const percent = Math.round((status.completedCount / status.totalCount) * 100);
+  const hasFollowedEnough = (user.followingCount ?? 0) >= 10;
+  const hasCreatedThread = userThreadsCount > 0 || (user.postsCount ?? 0) > 0;
+  const hasAvatar = Boolean(user.avatarImage && user.avatarImage.trim().length > 0);
+  const hasBio = Boolean(user.bio && user.bio.trim().length > 0);
 
-  const items = [
+  const allSteps: CompletionStep[] = [
     {
-      id: 'displayName',
-      done: status.hasDisplayName,
-      icon: UserRound,
-      label: isRu ? 'Имя' : 'Display name',
-      hint: isRu ? 'Добавьте отображаемое имя' : 'Add your display name',
+      id: 'follow',
+      done: hasFollowedEnough,
+      icon: UserPlus,
+      title: isRu ? 'Подпишитесь на 10 профилей' : 'Follow 10 profiles',
+      description: isRu
+        ? 'Смотрите в ленте ветки, которые вам интересны.'
+        : 'Fill your feed with threads that interest you.',
+      ctaLabel: isRu ? 'Смотреть профили' : 'See profiles',
+      onAction: () => navigate('/search'),
+    },
+    {
+      id: 'thread',
+      done: hasCreatedThread,
+      icon: PenSquare,
+      title: isRu ? 'Создайте ветку' : 'Create thread',
+      description: isRu
+        ? 'Расскажите, что вас волнует, или поделитесь актуальной публикацией.'
+        : 'Say what is on your mind or share a recent highlight.',
+      ctaLabel: isRu ? 'Создать' : 'Create',
+      onAction: () => openComposer(),
     },
     {
       id: 'avatar',
-      done: status.hasAvatar,
+      done: hasAvatar,
       icon: Camera,
-      label: isRu ? 'Аватар' : 'Avatar',
-      hint: isRu ? 'Загрузите фото профиля' : 'Upload a profile photo',
+      title: isRu ? 'Добавьте фото профиля' : 'Add profile photo',
+      description: isRu
+        ? 'С фото людям будет проще вас узнать.'
+        : 'Make it easier for people to recognize you.',
+      ctaLabel: isRu ? 'Добавить' : 'Add',
+      onAction: () => setEditProfileOpen(true),
     },
     {
       id: 'bio',
-      done: status.hasBio,
+      done: hasBio,
       icon: FileText,
-      label: isRu ? 'Биография' : 'Bio',
-      hint: isRu ? 'Расскажите о себе' : 'Write a short bio',
-    },
-    {
-      id: 'link',
-      done: status.hasLink,
-      icon: Link2,
-      label: isRu ? 'Ссылка' : 'Link',
-      hint: isRu ? 'Укажите сайт или соцсеть' : 'Add a website link',
+      title: isRu ? 'Добавьте биографию' : 'Add bio',
+      description: isRu
+        ? 'Представьтесь и расскажите людям о своих интересах.'
+        : 'Introduce yourself and tell people what you are into.',
+      ctaLabel: isRu ? 'Добавить' : 'Add',
+      onAction: () => setEditProfileOpen(true),
     },
   ];
 
-  const remainingLabel = isRu
-    ? `${status.completedCount} из ${status.totalCount} · ${
-        remaining === 1 ? 'остался 1 пункт' : `осталось ${remaining}`
-      }`
-    : `${status.completedCount} of ${status.totalCount} · ${remaining} left`;
+  const remaining = allSteps.filter((step) => !step.done).length;
+  if (remaining === 0) return null;
+
+  // Show 3 cards matching the original Threads desktop 3-column layout, prioritizing incomplete steps
+  const visibleSteps = [
+    ...allSteps.filter((s) => !s.done),
+    ...allSteps.filter((s) => s.done),
+  ].slice(0, 3);
+
+  const remainingText = isRu
+    ? remaining === 1
+      ? 'Остался 1'
+      : `Осталось ${remaining}`
+    : `${remaining} left`;
 
   return (
     <section
-      className="w-full py-4 border-b border-[var(--border)] overflow-x-clip"
-      aria-label={isRu ? 'Заполните профиль' : 'Complete your profile'}
+      className="w-full py-5 border-b border-[var(--border)] overflow-x-clip"
+      aria-label={isRu ? 'Закончите заполнение профиля' : 'Finish your profile'}
     >
-      <div className="px-4 sm:px-6 flex items-center justify-between gap-2 mb-2.5">
+      <div className="px-4 sm:px-6 flex items-center justify-between gap-2 mb-3.5">
         <h3 className="text-[15px] font-bold text-[var(--foreground)] truncate">
-          {isRu ? 'Заполните профиль' : 'Complete your profile'}
+          {isRu ? 'Закончите заполнение профиля' : 'Finish your profile'}
         </h3>
-        <span className="text-[12.5px] text-[var(--muted)] tabular-nums whitespace-nowrap shrink-0">
-          {remainingLabel}
+        <span className="text-[13.5px] text-[var(--muted)] tabular-nums whitespace-nowrap shrink-0">
+          {remainingText}
         </span>
       </div>
 
-      {/* Real progress bar */}
-      <div className="px-4 sm:px-6 mb-3.5">
-        <div className="h-[3px] w-full rounded-full bg-[var(--surface-hover)] overflow-hidden">
-          <div
-            className="h-full rounded-full bg-[var(--foreground)] transition-all duration-300"
-            style={{ width: `${percent}%` }}
-          />
-        </div>
-      </div>
-
-      {/* Responsive 2x2 grid on mobile, 4-column row on sm+ */}
-      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 px-4 sm:px-6">
-        {items.map((item) => {
-          const Icon = item.done ? Check : item.icon;
+      {/* Horizontal snap strip on narrow mobile, exact 3-column card grid on sm+/desktop */}
+      <div
+        data-no-tab-swipe="true"
+        className="flex gap-2.5 overflow-x-auto no-scrollbar snap-x snap-mandatory px-4 sm:grid sm:grid-cols-3 sm:px-6 sm:overflow-visible"
+      >
+        {visibleSteps.map((step) => {
+          const Icon = step.done ? Check : step.icon;
           return (
-            <button
-              key={item.id}
-              type="button"
-              onClick={() => setEditProfileOpen(true)}
-              className={`group text-left p-3 rounded-[14px] border transition-colors cursor-pointer flex flex-col gap-2 min-w-0 ${
-                item.done
-                  ? 'bg-[var(--surface)]/60 border-[var(--border)] opacity-80 hover:opacity-100'
-                  : 'bg-[var(--surface)] border-[var(--border-strong)] hover:bg-[var(--surface-hover)]'
-              }`}
+            <div
+              key={step.id}
+              className="snap-start shrink-0 w-[210px] sm:w-auto min-w-0 rounded-[16px] bg-[var(--surface-elevated)] dark:bg-[#181818] border border-[var(--border)]/80 px-3.5 py-5 flex flex-col items-center text-center justify-between min-h-[214px]"
             >
-              <div className="flex items-center justify-between gap-2">
-                <span
-                  className={`w-7 h-7 rounded-full flex items-center justify-center shrink-0 ${
-                    item.done
-                      ? 'bg-[var(--primary-btn-bg)] text-[var(--primary-btn-text)]'
-                      : 'bg-[var(--background)] border border-[var(--border-strong)] text-[var(--foreground)]'
-                  }`}
-                >
-                  <Icon className="w-3.5 h-3.5" strokeWidth={2} />
-                </span>
-                <span
-                  className={`text-[11px] font-medium truncate ${
-                    item.done ? 'text-[var(--foreground)]' : 'text-[var(--muted)]'
-                  }`}
-                >
-                  {item.done
-                    ? isRu
-                      ? 'готово'
-                      : 'done'
-                    : isRu
-                    ? 'не заполнено'
-                    : 'missing'}
-                </span>
-              </div>
-              <div className="min-w-0">
-                <p className="text-[13.5px] font-semibold text-[var(--foreground)] truncate">
-                  {item.label}
+              <div className="flex flex-col items-center">
+                <div className="w-[52px] h-[52px] rounded-full bg-black/[0.06] dark:bg-[#242424] flex items-center justify-center text-[var(--foreground)]">
+                  <Icon className="w-[21px] h-[21px]" strokeWidth={1.9} />
+                </div>
+
+                <p className="mt-3.5 text-[14px] font-bold text-[var(--foreground)] leading-[1.28]">
+                  {step.title}
                 </p>
-                <p className="text-[11.5px] text-[var(--muted)] leading-snug line-clamp-2 mt-0.5">
-                  {item.hint}
+
+                <p className="mt-1.5 text-[12px] text-[var(--muted)] leading-[1.38] line-clamp-3">
+                  {step.description}
                 </p>
               </div>
-            </button>
+
+              <button
+                type="button"
+                onClick={step.onAction}
+                className={`mt-4 w-full h-[34px] px-3 rounded-[10px] text-[13.5px] font-semibold transition-all active:scale-[0.98] cursor-pointer truncate ${
+                  step.done
+                    ? 'bg-transparent border border-[var(--border)] text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-hover)]'
+                    : 'bg-[var(--primary-btn-bg)] text-[var(--primary-btn-text)] hover:bg-[var(--primary-btn-hover)]'
+                }`}
+              >
+                {step.done ? (isRu ? 'Готово' : 'Done') : step.ctaLabel}
+              </button>
+            </div>
           );
         })}
       </div>

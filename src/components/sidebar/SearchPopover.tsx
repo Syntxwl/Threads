@@ -58,7 +58,7 @@ export const SearchPopover: React.FC = () => {
           onFocus={() => setFocused(true)}
           onChange={(e) => setQuery(e.target.value)}
           placeholder={t.sidebar.searchPlaceholder}
-          className="w-full h-[40px] pl-10 pr-9 rounded-[14px] bg-[var(--surface-elevated)] border border-[var(--border)] text-[16px] md:text-[14px] text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--border-strong)] focus:outline-none transition-colors"
+          className="w-full h-[40px] pl-10 pr-9 rounded-full bg-[var(--surface-elevated)] dark:bg-[#1a1a1a] border border-[var(--border)]/80 text-[16px] md:text-[14px] text-[var(--foreground)] placeholder:text-[var(--muted)] focus:border-[var(--border-strong)] focus:outline-none transition-colors"
         />
         {query && (
           <button

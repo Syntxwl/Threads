@@ -88,6 +88,7 @@ export const ComposerModal: React.FC = () => {
   const replyToPostId = useAppStore((s) => s.composerReplyToPostId);
   const replyRootPostId = useAppStore((s) => s.composerReplyRootPostId);
   const initialTopic = useAppStore((s) => s.composerInitialTopic);
+  const composerOpenDrafts = useAppStore((s) => s.composerOpenDrafts);
   const isBackendConnected = useAppStore((s) => s.isBackendConnected);
   const closeComposer = useAppStore((s) => s.closeComposer);
   const saveDraft = useAppStore((s) => s.saveDraft);
@@ -148,11 +149,11 @@ export const ComposerModal: React.FC = () => {
       setShowDraftConfirm(false);
       setShowEmojiPicker(false);
       setShowFormatBar(false);
-      setShowDraftsPanel(false);
+      setShowDraftsPanel(composerOpenDrafts && !replyToPostId);
       setShowReplyMenu(false);
       setShowMoreAttachments(false);
     }
-  }, [isOpen, initialTopic, replyToPostId]);
+  }, [isOpen, initialTopic, replyToPostId, composerOpenDrafts]);
 
   useEffect(() => {
     if (!isOpen || !replyToPostId || replyParent || !isSupabaseConfigured()) return;

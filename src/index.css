@@ -29,9 +29,9 @@
   --shadow-popover: 0 10px 32px rgba(0, 0, 0, 0.12);
   --shadow-modal: 0 16px 48px rgba(0, 0, 0, 0.18);
 
-  /* Layout Metrics (Reference 1918 x 942) */
+  /* Layout Metrics (Reference 1920x942 & 1366-1600px Threads Desktop) */
   --sidebar-left-width: 244px;
-  --sidebar-right-width: 344px;
+  --sidebar-right-width: 316px;
   --feed-max-width: 640px;
   --header-height: 56px;
   --mobile-nav-height: 58px;
@@ -59,6 +59,12 @@
 @media (min-width: 640px) {
   :root {
     --media-max-h: 510px;
+  }
+}
+
+@media (min-width: 1440px) {
+  :root {
+    --sidebar-right-width: 340px;
   }
 }
 

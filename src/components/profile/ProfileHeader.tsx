@@ -3,7 +3,6 @@ import { useNavigate } from 'react-router-dom';
 import { AnimatePresence, motion } from 'framer-motion';
 import {
   ChevronDown,
-  Instagram,
   Link as LinkIcon,
   Plus,
   Share,
@@ -31,6 +30,22 @@ function formatDisplayLink(rawLink: string): string {
   }
 }
 
+/** Subtle 3-dot topic cluster glyph matching Threads topic pills */
+const TopicClusterIcon: React.FC = () => (
+  <svg
+    width="12"
+    height="12"
+    viewBox="0 0 12 12"
+    fill="currentColor"
+    aria-hidden="true"
+    className="shrink-0 opacity-90"
+  >
+    <circle cx="6" cy="2.6" r="1.5" />
+    <circle cx="3" cy="8.4" r="1.5" />
+    <circle cx="9" cy="8.4" r="1.5" />
+  </svg>
+);
+
 export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile }) => {
   const [avatarZoomOpen, setAvatarZoomOpen] = useState(false);
   const navigate = useNavigate();
@@ -39,7 +54,6 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile
   const setEditProfileOpen = useAppStore((s) => s.setEditProfileOpen);
   const setAccountSwitcherOpen = useAppStore((s) => s.setAccountSwitcherOpen);
   const setCreateFeedOpen = useAppStore((s) => s.setCreateFeedOpen);
-  const showInstagramBadge = useAppStore((s) => s.settings.showInstagramBadge);
   const pushToast = useAppStore((s) => s.pushToast);
   const { t, formatFollowers } = useTranslation();
 
@@ -68,7 +82,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile
 
   return (
     <div className="w-full px-4 sm:px-6 pt-2 md:pt-6 pb-4">
-      {/* Top Row: Display Name + Switch Chevron + Username | Circular Avatar */}
+      {/* Top Row: Display Name + Username | Circular 84px Avatar on right */}
       <div className="flex items-start justify-between gap-4">
         <div className="min-w-0 flex-1 pt-0.5">
           {isOwnProfile ? (
@@ -76,32 +90,34 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile
               type="button"
               onClick={() => setAccountSwitcherOpen(true)}
               aria-haspopup="dialog"
-              className="group max-w-full text-left active:opacity-70 transition-opacity cursor-pointer block"
+              className="group max-w-full text-left active:opacity-75 transition-opacity cursor-pointer block"
             >
               <div className="inline-flex items-center gap-1.5 max-w-full">
-                <h1 className="text-[26px] sm:text-[24px] font-extrabold tracking-[-0.025em] text-[var(--foreground)] truncate leading-[1.15]">
+                <h1 className="text-[26px] md:text-[24px] font-bold tracking-[-0.02em] text-[var(--foreground)] truncate leading-[1.18]">
                   {user.displayName}
                 </h1>
                 {user.verified && <VerifiedBadge size={18} />}
                 <ChevronDown
-                  className="w-[18px] h-[18px] text-[var(--foreground)]/80 shrink-0 transition-transform duration-150 group-hover:translate-y-0.5"
+                  className="md:hidden w-[18px] h-[18px] text-[var(--foreground)]/80 shrink-0 transition-transform duration-150 group-hover:translate-y-0.5"
                   strokeWidth={2.2}
                 />
               </div>
-              <p className="text-[15px] text-[var(--foreground-secondary)] mt-0.5 truncate">
-                @{user.username}
+              <p className="text-[14.5px] text-[var(--foreground)]/90 mt-0.5 truncate">
+                <span className="md:hidden">@</span>
+                {user.username}
               </p>
             </button>
           ) : (
             <div>
               <div className="inline-flex items-center gap-1.5 max-w-full">
-                <h1 className="text-[26px] sm:text-[24px] font-extrabold tracking-[-0.025em] text-[var(--foreground)] truncate leading-[1.15]">
+                <h1 className="text-[26px] md:text-[24px] font-bold tracking-[-0.02em] text-[var(--foreground)] truncate leading-[1.18]">
                   {user.displayName}
                 </h1>
                 {user.verified && <VerifiedBadge size={18} />}
               </div>
-              <p className="text-[15px] text-[var(--foreground-secondary)] mt-0.5 truncate">
-                @{user.username}
+              <p className="text-[14.5px] text-[var(--foreground)]/90 mt-0.5 truncate">
+                <span className="md:hidden">@</span>
+                {user.username}
               </p>
             </div>
           )}
@@ -111,19 +127,19 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile
           type="button"
           onClick={() => setAvatarZoomOpen(true)}
           aria-label={user.displayName}
-          className="rounded-full focus:outline-none hover:opacity-90 active:scale-95 transition-all cursor-pointer shrink-0"
+          className="rounded-full ring-1 ring-black/10 dark:ring-white/10 focus:outline-none hover:opacity-90 active:scale-95 transition-all cursor-pointer shrink-0"
         >
           <Avatar
             user={user}
             size="xl"
-            className="w-[74px] h-[74px] sm:w-[84px] sm:h-[84px] [&_div]:!w-full [&_div]:!h-full"
+            className="w-[74px] h-[74px] md:w-[84px] md:h-[84px] [&_div]:!w-full [&_div]:!h-full"
           />
         </button>
       </div>
 
       {/* Bio (real data only) */}
       {user.bio && (
-        <p className="mt-3 text-[15px] leading-[1.45] text-[var(--foreground)] whitespace-pre-line break-words">
+        <p className="mt-3.5 text-[15px] leading-[1.45] text-[var(--foreground)] whitespace-pre-line break-words">
           {user.bio}
         </p>
       )}
@@ -139,13 +155,13 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile
             rel="noopener noreferrer"
             className="mt-3 inline-flex items-center gap-1.5 text-[14.5px] font-semibold text-[var(--foreground)] hover:underline max-w-full"
           >
-            <LinkIcon className="w-3.5 h-3.5 text-[var(--muted)] shrink-0" />
+            <LinkIcon className="w-3.5 h-3.5 text-[var(--muted)] shrink-0 md:hidden" />
             <span className="truncate">{formatDisplayLink(safeHref)}</span>
           </a>
         );
       })()}
 
-      {/* Topic / Feed Chips row matching IMAGE 2 */}
+      {/* Topic / Feed Chips row matching Threads desktop blue-accent pills + circular + trigger */}
       {(user.topics.length > 0 || isOwnProfile) && (
         <div className="mt-3 flex items-center gap-2 overflow-x-auto no-scrollbar max-w-full">
           {user.topics.map((topic) => (
@@ -153,59 +169,51 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile
               key={topic}
               type="button"
               onClick={() => navigate(`/search?q=${encodeURIComponent(topic)}`)}
-              className="h-[30px] px-3 rounded-full border border-[var(--border-strong)] bg-transparent text-[13px] font-medium text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-95 transition-all cursor-pointer whitespace-nowrap shrink-0"
+              className="h-[32px] px-3 rounded-full border border-[var(--border-strong)] dark:border-white/[0.12] bg-black/[0.02] dark:bg-white/[0.025] text-[13px] font-medium text-[var(--accent)] dark:text-[#5bb2ff] hover:bg-[var(--surface-hover)] active:scale-95 transition-all inline-flex items-center gap-1.5 cursor-pointer whitespace-nowrap shrink-0"
             >
-              {topic}
+              <TopicClusterIcon />
+              <span>{topic}</span>
             </button>
           ))}
 
-          {isOwnProfile && user.topics.length > 0 && (
+          {isOwnProfile && (
             <button
               type="button"
               onClick={() => setCreateFeedOpen(true)}
               aria-label={t.columns.createNewFeed}
-              className="w-[30px] h-[30px] rounded-full border border-[var(--border-strong)] bg-transparent text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-95 transition-all flex items-center justify-center shrink-0 cursor-pointer"
+              title={t.columns.createNewFeed}
+              className="w-[32px] h-[32px] rounded-full border border-[var(--border-strong)] dark:border-white/[0.12] bg-transparent text-[var(--muted)] hover:text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-95 transition-all flex items-center justify-center shrink-0 cursor-pointer"
             >
-              <Plus className="w-4 h-4" strokeWidth={2} />
+              <Plus className="w-4 h-4" strokeWidth={1.9} />
             </button>
           )}
         </div>
       )}
 
-      {/* Followers Row (real count only, zero fabricated mini-avatars) */}
+      {/* Followers Row (real count only) */}
       <div className="mt-3 flex items-center justify-between gap-2">
         <p className="text-[14.5px] text-[var(--muted)] tabular-nums">
           {formatFollowers(user.followersCount)}
         </p>
-
-        {showInstagramBadge && (
-          <button
-            type="button"
-            onClick={() => pushToast(t.backend.unavailableAction)}
-            aria-label="Instagram"
-            title="Instagram"
-            className="hidden md:flex w-8 h-8 rounded-full items-center justify-center text-[var(--foreground)] hover:bg-[var(--surface-hover)] transition-colors cursor-pointer"
-          >
-            <Instagram className="w-[18px] h-[18px]" strokeWidth={1.8} />
-          </button>
-        )}
       </div>
 
-      {/* Action Buttons Row — exact iOS 3-control geometry (Edit | Insights | Share) */}
-      <div className="mt-4 flex items-center gap-2 w-full">
+      {/* Action Buttons Row:
+          - Desktop own profile: exact 2 equal-width outlined buttons (Edit Profile | View Insights)
+          - Mobile own profile: preserves 3-control iOS bar (Edit | Insights | Share) */}
+      <div className="mt-4 flex items-center gap-2.5 w-full">
         {isOwnProfile ? (
           <>
             <button
               type="button"
               onClick={() => setEditProfileOpen(true)}
-              className="flex-1 min-w-0 h-[36px] px-2.5 rounded-[10px] bg-[var(--surface-elevated)] dark:bg-[#1e1e20] border border-[var(--border)] dark:border-white/[0.08] text-[13.5px] font-semibold text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-[0.98] transition-all cursor-pointer truncate"
+              className="flex-1 min-w-0 h-[36px] px-3 rounded-[10px] bg-[var(--surface-elevated)] md:bg-transparent dark:bg-[#1e1e20] md:dark:bg-transparent border border-[var(--border)] md:border-[var(--border-strong)] dark:border-white/[0.08] md:dark:border-white/[0.14] text-[13.5px] md:text-[14px] font-semibold text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-[0.98] transition-all cursor-pointer truncate"
             >
               {t.profile.editProfile}
             </button>
             <button
               type="button"
               onClick={() => navigate('/insights')}
-              className="flex-1 min-w-0 h-[36px] px-2.5 rounded-[10px] bg-[var(--surface-elevated)] dark:bg-[#1e1e20] border border-[var(--border)] dark:border-white/[0.08] text-[13.5px] font-semibold text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-[0.98] transition-all cursor-pointer truncate"
+              className="flex-1 min-w-0 h-[36px] px-3 rounded-[10px] bg-[var(--surface-elevated)] md:bg-transparent dark:bg-[#1e1e20] md:dark:bg-transparent border border-[var(--border)] md:border-[var(--border-strong)] dark:border-white/[0.08] md:dark:border-white/[0.14] text-[13.5px] md:text-[14px] font-semibold text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-[0.98] transition-all cursor-pointer truncate"
             >
               {t.profile.viewInsights}
             </button>
@@ -213,7 +221,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile
               type="button"
               onClick={handleShareProfile}
               aria-label={t.post.share}
-              className="w-[36px] h-[36px] rounded-[10px] bg-[var(--surface-elevated)] dark:bg-[#1e1e20] border border-[var(--border)] dark:border-white/[0.08] text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-95 transition-all flex items-center justify-center shrink-0 cursor-pointer"
+              className="md:hidden w-[36px] h-[36px] rounded-[10px] bg-[var(--surface-elevated)] dark:bg-[#1e1e20] border border-[var(--border)] dark:border-white/[0.08] text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-95 transition-all flex items-center justify-center shrink-0 cursor-pointer"
             >
               <Share className="w-[16px] h-[16px]" strokeWidth={1.9} />
             </button>
@@ -227,9 +235,9 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile
                   pushToast(t.backend.unavailableAction);
                 }
               }}
-              className={`flex-1 min-w-0 h-[36px] px-3 rounded-[10px] text-[13.5px] font-semibold active:scale-[0.98] transition-all cursor-pointer truncate ${
+              className={`flex-1 min-w-0 h-[36px] px-3 rounded-[10px] text-[13.5px] md:text-[14px] font-semibold active:scale-[0.98] transition-all cursor-pointer truncate ${
                 user.isFollowing
-                  ? 'bg-[var(--surface-elevated)] dark:bg-[#1e1e20] border border-[var(--border)] dark:border-white/[0.08] text-[var(--foreground)] hover:bg-[var(--surface-hover)]'
+                  ? 'bg-[var(--surface-elevated)] md:bg-transparent dark:bg-[#1e1e20] md:dark:bg-transparent border border-[var(--border)] md:border-[var(--border-strong)] dark:border-white/[0.08] md:dark:border-white/[0.14] text-[var(--foreground)] hover:bg-[var(--surface-hover)]'
                   : 'bg-[var(--primary-btn-bg)] text-[var(--primary-btn-text)] hover:bg-[var(--primary-btn-hover)]'
               }`}
             >
@@ -250,7 +258,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile
                   }
                 });
               }}
-              className="flex-1 min-w-0 h-[36px] px-3 rounded-[10px] bg-[var(--surface-elevated)] dark:bg-[#1e1e20] border border-[var(--border)] dark:border-white/[0.08] text-[13.5px] font-semibold text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-[0.98] transition-all cursor-pointer truncate"
+              className="flex-1 min-w-0 h-[36px] px-3 rounded-[10px] bg-[var(--surface-elevated)] md:bg-transparent dark:bg-[#1e1e20] md:dark:bg-transparent border border-[var(--border)] md:border-[var(--border-strong)] dark:border-white/[0.08] md:dark:border-white/[0.14] text-[13.5px] md:text-[14px] font-semibold text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-[0.98] transition-all cursor-pointer truncate"
             >
               {t.profile.message}
             </button>
@@ -258,7 +266,7 @@ export const ProfileHeader: React.FC<ProfileHeaderProps> = ({ user, isOwnProfile
               type="button"
               onClick={handleShareProfile}
               aria-label={t.post.share}
-              className="w-[36px] h-[36px] rounded-[10px] bg-[var(--surface-elevated)] dark:bg-[#1e1e20] border border-[var(--border)] dark:border-white/[0.08] text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-95 transition-all flex items-center justify-center shrink-0 cursor-pointer"
+              className="md:hidden w-[36px] h-[36px] rounded-[10px] bg-[var(--surface-elevated)] dark:bg-[#1e1e20] border border-[var(--border)] dark:border-white/[0.08] text-[var(--foreground)] hover:bg-[var(--surface-hover)] active:scale-95 transition-all flex items-center justify-center shrink-0 cursor-pointer"
             >
               <Share className="w-[16px] h-[16px]" strokeWidth={1.9} />
             </button>
