@@ -19,20 +19,15 @@ import { NotFoundPage } from '../../pages/NotFound/NotFoundPage';
 import { AuthSplashOverlay } from '../../components/auth/AuthSplashOverlay';
 import { ReportProblemModal } from '../../components/modals/ReportProblemModal';
 import { ToastContainer } from '../../components/ui/Toast';
-import { BrandLogo } from '../../components/icons/BrandLogo';
 import { isSupabaseConfigured } from '../../services/supabaseClient';
 import { useAppStore } from '../../store/useAppStore';
 
 const AuthInitScreen: React.FC = () => (
   <div
-    className="min-h-[100dvh] w-full bg-[var(--background)] text-[var(--foreground)] flex items-center justify-center"
+    className="min-h-[100dvh] w-full bg-black"
     aria-busy="true"
     aria-live="polite"
-  >
-    <div className="animate-pulse opacity-85">
-      <BrandLogo size={44} />
-    </div>
-  </div>
+  />
 );
 
 const RequireSession: React.FC<{ children: React.ReactNode }> = ({ children }) => {

@@ -277,16 +277,7 @@ export const LoginPage: React.FC = () => {
 
   // Never flash the login form while Supabase is restoring an existing session on page reload
   if (isSupabaseConfigured() && !isAddAccountFlow && (!authHydrated || authSessionState === 'loading')) {
-    return (
-      <div
-        className="min-h-[100dvh] bg-[var(--background)] text-[var(--foreground)] flex items-center justify-center"
-        aria-busy="true"
-      >
-        <div className="animate-pulse opacity-85">
-          <BrandLogo size={44} />
-        </div>
-      </div>
-    );
+    return <div className="min-h-[100dvh] w-full bg-black" aria-busy="true" />;
   }
 
   return (

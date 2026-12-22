@@ -504,6 +504,7 @@ interface AppStore {
   isLoadingFeed: boolean;
   feedError: string | null;
   feedOffset: number;
+  feedHydratedTab: string | null;
 
   // Shared Feed Refresh State (keeps MobileHeader wordmark synced with real HomePage refresh)
   feedRefreshState: FeedRefreshState;
@@ -660,6 +661,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
   isLoadingFeed: false,
   feedError: null,
   feedOffset: 0,
+  feedHydratedTab: null,
 
   feedRefreshState: 'idle',
   feedPullProgress: 0,
@@ -858,6 +860,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       isLoadingFeed: false,
       isBackendConnected: true,
       feedError: null,
+      feedHydratedTab: tab,
       users: mergeUsers(state.users, incomingUsers),
       posts: reset
         ? dedupePostsPreservingOrder(incomingPosts)
@@ -1043,6 +1046,11 @@ export const useAppStore = create<AppStore>((set, get) => ({
         },
       });
 
+      const initialFeedTab = isAccountSwitch ? 'for_you' : get().activeFeed;
+      if (isAccountSwitch || get().posts.length === 0) {
+        set({ isLoadingFeed: true, feedError: null, feedHydratedTab: null });
+      }
+
       try {
         // Hydrate real profile, role, settings, feed, notifications, conversations, lists, trending, recent searches
         // Use Promise.allSettled so a single failing/slow secondary query NEVER aborts session restoration.
@@ -1051,7 +1059,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
           adminService.fetchMyRoleInfo(),
           profileService.fetchSettings(session.id),
           feedAdapter.fetchFeedPage({
-            tab: isAccountSwitch ? 'for_you' : get().activeFeed,
+            tab: initialFeedTab,
             limit: PAGE_SIZE,
             offset: 0,
             currentUserId: session.id,
@@ -1158,6 +1166,14 @@ export const useAppStore = create<AppStore>((set, get) => ({
             posts: feedRes.ok && feedRes.posts ? dedupePostsPreservingOrder(feedRes.posts) : state.posts,
             hasMorePosts: feedRes.ok ? Boolean(feedRes.hasMore) : state.hasMorePosts,
             feedOffset: feedRes.ok && feedRes.posts ? feedRes.posts.length : state.feedOffset,
+            isLoadingFeed: false,
+            feedHydratedTab: feedRes.ok ? initialFeedTab : state.feedHydratedTab,
+            feedError:
+              !feedRes.ok && state.posts.length === 0
+                ? 'message' in feedRes && typeof feedRes.message === 'string'
+                  ? feedRes.message
+                  : null
+                : null,
             activities: notifRes.ok && notifRes.data ? notifRes.data.items : state.activities,
             conversations: convRes.ok && convRes.data ? convRes.data.conversations : state.conversations,
             lists: listsRes.ok && listsRes.data ? listsRes.data : state.lists,
@@ -1194,7 +1210,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
         };
       } catch (err) {
         console.error('[useAppStore.hydrateForSession] unexpected error:', err);
-        set({ authHydrated: true });
+        set({ authHydrated: true, isLoadingFeed: false });
         return {
           profileOk: false,
           profileErrorMessage: err instanceof Error ? err.message : 'Hydration failed',
@@ -1243,6 +1259,7 @@ export const useAppStore = create<AppStore>((set, get) => ({
       isLoadingFeed: false,
       feedError: null,
       feedOffset: 0,
+      feedHydratedTab: null,
       activeFeed: 'for_you',
       recentSearches: [],
       settings: { ...DEFAULT_SETTINGS },

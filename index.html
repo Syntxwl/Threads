@@ -16,7 +16,7 @@
     <meta property="og:image" content="/brand/icon-512.png" />
     <meta property="og:type" content="website" />
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="theme-color" content="#0a0a0a" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)" />
     <meta name="theme-color" content="#fafafa" media="(prefers-color-scheme: light)" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
@@ -33,9 +33,31 @@
       href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Manrope:wght@400;500;600;700;800&display=swap"
       rel="stylesheet"
     />
+    <style>body{margin:0;background:#fafafa}html.dark body{background:#000000}</style>
   </head>
   <body>
-    <div id="root"></div>
+    <div id="root">
+      <div
+        aria-hidden="true"
+        style="position:fixed;inset:0;z-index:120;background:#000000;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#ffffff;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Display','Manrope','Segoe UI',sans-serif;"
+      >
+        <div style="display:inline-flex;align-items:center;gap:9px;user-select:none;">
+          <svg width="35" height="38" viewBox="0 0 24 26" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;flex-shrink:0;">
+            <path d="M17.2 12.1C17.1 12.05 17 12 16.9 11.96C16.7 8.48 14.82 6.5 11.75 6.48H11.68C9.85 6.48 8.33 7.26 7.42 8.64L9.28 9.91C10.05 8.74 11.24 8.5 11.7 8.5C11.73 8.5 11.75 8.5 11.77 8.5C12.82 8.51 13.62 8.82 14.12 9.42C14.48 9.86 14.72 10.46 14.84 11.21C13.94 11.06 12.96 11.02 11.92 11.08C8.96 11.25 7.05 12.97 7.18 15.38C7.25 16.61 7.86 17.67 8.9 18.37C9.78 18.96 10.92 19.25 12.1 19.18C13.66 19.09 14.88 18.5 15.73 17.43C16.37 16.62 16.77 15.57 16.95 14.27C17.69 14.72 18.23 15.32 18.53 16.05C19.04 17.27 19.07 19.27 17.46 20.88C16.05 22.29 14.34 22.9 11.78 22.92C8.93 22.9 6.76 21.98 5.34 20.19C4.01 18.51 3.32 16.09 3.29 13C3.32 9.91 4.01 7.49 5.34 5.81C6.76 4.02 8.93 3.1 11.78 3.08C14.65 3.1 16.85 4.03 18.32 5.84C19.05 6.74 19.6 7.86 19.96 9.15L22.14 8.57C21.7 6.97 21.01 5.58 20.06 4.41C18.14 2.04 15.36 0.82 11.79 0.8H11.77C8.21 0.82 5.47 2.04 3.6 4.4C1.94 6.49 1.07 9.38 1.04 12.99V13.01C1.07 16.62 1.94 19.51 3.6 21.6C5.47 23.96 8.21 25.18 11.77 25.2H11.79C14.95 25.18 17.21 24.34 19.06 22.5C21.48 20.08 21.41 17.07 20.61 15.19C20.04 13.84 18.93 12.75 17.2 12.1ZM12.01 16.95C10.7 17.02 9.34 16.43 9.27 15.27C9.22 14.41 9.89 13.45 11.88 13.34C12.14 13.32 12.4 13.31 12.66 13.31C13.45 13.31 14.19 13.39 14.87 13.54C14.62 16.68 13.15 16.88 12.01 16.95Z" fill="#ffffff" />
+          </svg>
+          <span style="font-size:36px;font-weight:700;font-style:italic;line-height:1;letter-spacing:-0.038em;transform:translateY(-1px);">threads</span>
+        </div>
+        <div style="position:fixed;left:0;right:0;bottom:max(26px,env(safe-area-inset-bottom,0px));display:flex;flex-direction:column;align-items:center;gap:4px;">
+          <span style="font-size:13px;font-weight:400;line-height:1;color:#8e8e93;letter-spacing:0.01em;">from</span>
+          <div style="display:inline-flex;align-items:center;gap:5px;color:#ffffff;">
+            <svg width="24" height="16" viewBox="0 0 36 22" fill="none" xmlns="http://www.w3.org/2000/svg" style="display:block;">
+              <path d="M5.6 18.2C3.5 18.2 2.1 16.6 2.1 13.7C2.1 9.1 5.6 3.8 9.8 3.8C12.4 3.8 14.5 5.4 17.5 10.1L18.1 11.1C19.6 8.6 22.4 3.8 26.2 3.8C30.4 3.8 33.9 9.1 33.9 13.7C33.9 16.6 32.5 18.2 30.4 18.2C27.9 18.2 26.1 16.4 23.4 12.1L21.9 9.7L20.7 7.8C19.8 6.4 18.9 5.5 18 5.5C17.1 5.5 16.2 6.4 15.3 7.8L14.1 9.7L12.6 12.1C9.9 16.4 8.1 18.2 5.6 18.2ZM9.8 5.8C6.8 5.8 4.2 10 4.2 13.7C4.2 15.3 4.8 16.2 5.7 16.2C7 16.2 8.2 14.9 10.9 10.7L13.1 7.2C11.9 6.3 10.9 5.8 9.8 5.8ZM22.9 7.2L25.1 10.7C27.8 14.9 29 16.2 30.3 16.2C31.2 16.2 31.8 15.3 31.8 13.7C31.8 10 29.2 5.8 26.2 5.8C25.1 5.8 24.1 6.3 22.9 7.2Z" fill="#ffffff" />
+            </svg>
+            <span style="font-size:17px;font-weight:500;line-height:1;letter-spacing:-0.015em;">Meta</span>
+          </div>
+        </div>
+      </div>
+    </div>
     <script type="module" src="/src/main.tsx"></script>
   </body>
 </html>

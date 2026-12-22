@@ -26,6 +26,7 @@ export const HomePage: React.FC = () => {
   const isBackendConnected = useAppStore((s) => s.isBackendConnected);
   const hasMorePosts = useAppStore((s) => s.hasMorePosts);
   const isLoadingFeed = useAppStore((s) => s.isLoadingFeed);
+  const feedHydratedTab = useAppStore((s) => s.feedHydratedTab);
   const feedError = useAppStore((s) => s.feedError);
   const loadFeed = useAppStore((s) => s.loadFeed);
   const loadMoreFeed = useAppStore((s) => s.loadMoreFeed);
@@ -50,8 +51,11 @@ export const HomePage: React.FC = () => {
 
   useEffect(() => {
     if (!isBackendConnected) return;
+    // Skip redundant initial request when hydrateForSession is already loading or just loaded this tab
+    if (isLoadingFeed) return;
+    if (feedHydratedTab === activeFeed && !feedError) return;
     void loadFeed({ reset: true, tab: activeFeed });
-  }, [activeFeed, isBackendConnected, loadFeed]);
+  }, [activeFeed, isBackendConnected, feedHydratedTab, isLoadingFeed, feedError, loadFeed]);
 
   const refreshing = feedRefreshState === 'refreshing';
   const pullEnabled =
@@ -323,7 +327,11 @@ export const HomePage: React.FC = () => {
         ) : filteredPosts.length === 0 ? (
           <EmptyState title={emptyStateCopy.title} description={emptyStateCopy.sub} />
         ) : (
-          <div>
+          <motion.div
+            initial={{ opacity: 0.01 }}
+            animate={{ opacity: 1 }}
+            transition={{ duration: 0.22, ease: [0.22, 1, 0.36, 1] }}
+          >
             {filteredPosts.map((post) => (
               <PostCard key={post.id} post={post} />
             ))}
@@ -340,7 +348,7 @@ export const HomePage: React.FC = () => {
                 </button>
               </div>
             )}
-          </div>
+          </motion.div>
         )}
       </div>
     </CenterColumn>
