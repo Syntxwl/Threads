@@ -4,5 +4,10 @@ dist/
 coverage/
 .DS_Store
 *.log
+
+# Local environment files (keep the example template)
 .env*
 !.env.example
+
+# Local AI Studio workspace artifacts; never ship these with the app
+.aistudio/

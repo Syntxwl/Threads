@@ -7,13 +7,10 @@ interface VerifiedBadgeProps {
   label?: string;
 }
 
-const VERIFIED_BADGE_SRC = '/assets/aistudio/_______________________________428ec51f.png';
+const VERIFIED_BADGE_SRC = '/brand/verified-badge.png';
 
 /**
- * Reusable pixel-faithful verification badge rendering the original transparent PNG asset.
- * The source asset is 1536x1024 (3:2) with the 840x829 scalloped emblem centered inside
- * transparent margins; the 180% x 120% framing preserves the exact 3:2 ratio while scaling
- * the emblem cleanly to fill the requested `size x size` bounding box without clipping.
+ * Reusable verification badge rendered from the project's local brand assets.
  */
 export const VerifiedBadge: React.FC<VerifiedBadgeProps> = ({
   size = 14,
