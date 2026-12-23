@@ -4,13 +4,16 @@
 
 # Threads Clone
 
-**An independent Threads-inspired social web application by Syntx.**
+**An independent, full-stack Threads 1:1-style clone — React, TypeScript, Supabase and Vercel.**
 
+[![Live Demo](https://img.shields.io/badge/Live%20Demo-Open%20Website-000000?style=flat-square&logo=vercel)](https://threads-clone-alpha-six.vercel.app/login)
 [![React](https://img.shields.io/badge/React-19-149ECA?style=flat-square&logo=react)](https://react.dev/)
 [![TypeScript](https://img.shields.io/badge/TypeScript-7-3178C6?style=flat-square&logo=typescript)](https://www.typescriptlang.org/)
 [![Vite](https://img.shields.io/badge/Vite-8-646CFF?style=flat-square&logo=vite)](https://vite.dev/)
 [![Supabase](https://img.shields.io/badge/Backend-Supabase-3ECF8E?style=flat-square&logo=supabase)](https://supabase.com/)
 [![Vercel](https://img.shields.io/badge/Deployment-Vercel-000000?style=flat-square&logo=vercel)](https://vercel.com/)
+
+**Live website:** https://threads-clone-alpha-six.vercel.app/login
 
 </div>
 
@@ -18,15 +21,15 @@
 
 ## Overview
 
-Threads Clone is an independent social web application that recreates key interaction patterns and the responsive visual experience of Threads. It is developed as a solo project by **Syntx**.
+Threads Clone is an independent full-stack social web application designed as a close, 1:1-style recreation of the Threads web experience. It aims to reproduce the familiar layout, navigation, responsive behavior and social interaction patterns of Threads while implementing its own application code and backend integration.
 
-The application uses **React, TypeScript and Vite** on the frontend and **Supabase** for authentication, PostgreSQL data, file storage and realtime features. **Vercel** is the intended hosting and deployment platform.
+The frontend is built with **React, TypeScript and Vite**. **Supabase** provides the backend foundation, including authentication, PostgreSQL, file storage and realtime capabilities. The public website is deployed on **Vercel**.
 
-This is an independent project. It is not the official Threads service and is not affiliated with, sponsored by, or endorsed by Meta Platforms, Instagram or Threads.
+This is an unofficial independent project. It is not the official Threads service and is not affiliated with, sponsored by, or endorsed by Meta Platforms, Instagram or Threads.
 
-## Features
+## Application modules
 
-The codebase includes application modules for:
+The codebase contains implementation modules for:
 
 - Account registration, sign-in, session persistence and password recovery.
 - User profiles, profile editing and onboarding.
@@ -38,7 +41,7 @@ The codebase includes application modules for:
 - Administrative and account-management workflows.
 - Responsive desktop and mobile layouts, RU/EN localization, themes and PWA assets.
 
-Availability of backend-dependent features requires the Supabase project to be configured and the matching database migrations and Storage policies to be applied. Do not treat an unconfigured deployment as a fully operational service.
+These modules are integrated with the Supabase service layer. Actual availability of each backend-dependent function depends on the deployed Supabase configuration, database migrations, Row Level Security policies, Storage policies and environment variables. The public deployment is provided for testing; feature-by-feature production verification is still required before claiming that every function works without limitations.
 
 ## Technology
 
